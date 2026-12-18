@@ -56,3 +56,8 @@ nbproject
 
 # Local Bundler installation
 /vendor/bundle/
+
+# Generated static site and deployment archive
+/_site/
+/website.tgz
+/.website-build-*/
