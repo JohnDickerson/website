@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+# Prefer a compatible Ruby already on PATH, then Homebrew's versioned install.
+if ! command -v ruby >/dev/null 2>&1 || ! ruby -e 'exit(RUBY_VERSION.start_with?("3.4.") ? 0 : 1)'; then
+  for ruby_bin in /opt/homebrew/opt/ruby@3.4/bin /usr/local/opt/ruby@3.4/bin; do
+    if [[ -x "$ruby_bin/ruby" ]]; then
+      export PATH="$ruby_bin:$PATH"
+      break
+    fi
+  done
+fi
+if ! command -v ruby >/dev/null 2>&1 || ! ruby -e 'exit(RUBY_VERSION.start_with?("3.4.") ? 0 : 1)'; then
+  printf 'Ruby 3.4 is required. On macOS, install it with: brew install ruby@3.4\n' >&2
+  exit 1
+fi
+
+# Keep gems inside this checkout and honor the committed dependency versions.
+export BUNDLE_PATH="$PWD/vendor/bundle"
+export BUNDLE_FROZEN=true
+if ! bundle check >/dev/null 2>&1; then
+  printf 'Installing the website dependencies…\n'
+  bundle install
+fi
+
+export PORT="${PORT:-9292}"
+ruby -r socket <<'RUBY'
+port = ENV.fetch('PORT')
+abort 'PORT must be a number from 1 to 65535' unless port.match?(/\A\d+\z/) && (1..65535).cover?(port.to_i)
+begin
+  TCPServer.new('127.0.0.1', port.to_i).close
+rescue Errno::EADDRINUSE
+  abort "Port #{port} is already in use.\nOpen http://localhost:#{port} if the website is already running.\nOtherwise stop the old server with Ctrl-C, or run: PORT=9294 ./bin/dev"
+rescue SystemCallError => error
+  abort "Cannot listen on localhost:#{port}: #{error.message}"
+end
+RUBY
+printf '\nWebsite: http://localhost:%s\nStop with Ctrl-C. Restart after changing Ruby code or publication data.\n\n' "$PORT"
+exec bundle exec rackup --host 127.0.0.1 --port "$PORT"
