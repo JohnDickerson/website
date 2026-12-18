@@ -1,27 +1,27 @@
-require 'citeproc'
-require 'csl/styles'
+require 'cgi'
 
-helpers do
+module BibliographyHelpers
 
   def get_bib_entry(bib_key)
     bib_hash = {}
-    entry = $bib[bib_key]
+    entry = settings.bibliography[bib_key]
+    raise KeyError, "Unknown bibliography key: #{bib_key}" unless entry
 
     # Paper or talk title, minus the {forced capitalization} required for bibtex
     bib_hash[:title] = entry.title.delete "{}"
 
     # Stacked list of authors separated by linebreaks
-    bib_hash[:authors] = entry.author.length == 1 ? entry.author.to_s : 
-      ( entry.author.to_s.gsub! ' and ', '<br/>' )
+    bib_hash[:authors] = entry.author.length == 1 ? entry.author.to_s :
+      ( entry.author.to_s.gsub ' and ', '<br/>' )
     bib_hash[:authors].gsub! 'Dickerson, John P.', '<strong>Dickerson, John P.</strong>'
 
     # Is this a first author publication?
     bib_hash[:first_author] = entry.author[0].last == "Dickerson"
-    
+
     # Publication or talk year
     bib_hash[:year] = entry.type == :unpublished ? "Working" : entry.year
 
-    # :venue will map to a booktitle or 
+    # :venue will map to a booktitle or
     bib_hash[:venue] = ""
     if not entry.booktitle.nil? then # conference
       bib_hash[:venue] += entry.booktitle.to_s
@@ -30,7 +30,7 @@ helpers do
     elsif not entry.publisher.nil? then # book
       bib_hash[:venue] += entry.publisher.to_s
     end
-    
+
     if not entry.note.nil? then
       bib_hash[:venue] += (bib_hash[:venue].empty? ? "" : ". ") + entry.note.to_s
     end
@@ -50,15 +50,15 @@ helpers do
   # Takes an array of string keys into a .bib file and returns an HTML
   # list of their citations, formatted via cite_to_link
   def rep_pubs_list(bib_keys, include_links=false)
-    
+
     bibkey_links = Array.new
     out = "<ul class='list-unstyled'>"
-    out += bib_keys.uniq.map do |bib_key| 
+    out += bib_keys.uniq.map do |bib_key|
       bibkey_link = bib_key_to_link(bib_key)
       bibkey_links << bibkey_link   # track links for GA code later
       "<li><span class='glyphicon glyphicon-chevron-right'></span>
-#{cite_to_link(bib_key, $bib[bib_key])} " +
-        ((include_links == true) ? "[<a id=\"#{bibkey_link}\" href=\"/pubs/#{bibkey_link}.pdf\">link</a>]" : "") + 
+#{cite_to_link(bib_key, settings.bibliography[bib_key])} " +
+        ((include_links && File.file?(File.join(settings.public_folder, "pubs", "#{bibkey_link}.pdf"))) ? "[<a id=\"#{bibkey_link}\" href=\"/pubs/#{bibkey_link}.pdf\">link</a>]" : "") +
         "</li>"
     end.join
     out += "</ul>\n"
@@ -78,26 +78,14 @@ helpers do
 
   # Processes a bibtex entry into a human-readable string, and removes all {s and }s.
   def cite_to_link(bib_key, bib_struct)
-    #cp = CiteProc::Processor.new style: 'apa', format: 'html'
-    #cp.import bib_struct.to_citeproc
-    #base = (CiteProc.process bib_struct.to_citeproc, :style => $bib_citestyle, :format => :html).delete "{}"
-    #print "xyz: ", (CiteProc.process bib_struct.to_citeproc, :style => 'apa')
-    #base = CiteProc.process bib_struct.to_citeproc, :style => 'apa'#, :format => :html
-    base = bib_struct.to_citeproc
+    raise KeyError, "Unknown bibliography key: #{bib_key}" unless bib_struct
 
-    print "base: ", base
-    #base.delete "{}"
-
-    # MLA style displays "Print." after some entries, and that's dumb.  Remove it 
-    base.chomp!("Print.")
-
-    # Can't figure out how to display note field in bibtex, so force it in
-    if not bib_struct[:note].nil? then
-      base += " " + (bib_struct[:note].delete "{}")
-    end
-    base.delete "{}"
-
-    return base
+    entry = get_bib_entry(bib_key)
+    authors = CGI.escapeHTML(bib_struct.author.to_s)
+    title = CGI.escapeHTML(entry[:title])
+    venue = CGI.escapeHTML(entry[:venue])
+    year = CGI.escapeHTML(entry[:year].to_s)
+    "#{authors}. <strong>#{title}</strong>. #{venue} (#{year})."
   end
 
   # Translate a bib_key that looks like "NameYear:Title" into a URL

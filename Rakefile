@@ -1,13 +1,14 @@
-require 'rake'
-require 'rubygems'
+require 'rake/testtask'
 
-desc "Run the app in development mode"
-task :rundev do
-  shotgun config.ru
+Rake::TestTask.new(:test) do |test|
+  # BibTeX's parser emits Ruby 3.4 deprecations under Rake's verbose mode.
+  test.warning = false
+  test.pattern = 'test/**/*_test.rb'
 end
 
-desc "Invokes HTTrack to rip site into static files"
-task :statickify do
-  #rackup -p 9292   # Boot up the site
-  #httrack "http://127.0.0.1:9292/" -O "/Users/spook/code/website_backup" # Rip it
+task default: :test
+
+desc 'Run the site at http://localhost:9292'
+task :rundev do
+  sh 'bundle exec rackup --host 127.0.0.1 --port 9292'
 end

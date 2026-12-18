@@ -53,3 +53,6 @@ Thumbs.db
 nbproject
 *.sublime-project
 *.sublime-workspace
+
+# Local Bundler installation
+/vendor/bundle/
