@@ -41,3 +41,29 @@ Reconciled 2023–2026 records from [Google Scholar](https://scholar.google.com/
 | `Zhang24:Debiasing` | workshop | [record](https://openreview.net/forum?id=xyYMXEjTTF) |
 | `Richardson23:Trustworthy` | workshop | [record](https://doi.org/10.1117/12.2663237) |
 | `Kwegyir-Aggrey23:Tale` | workshop | [record](https://amulyayadav.github.io/AI4SG2023/images/19.pdf) |
+
+## Follow-up: missing paper links (2023–2025)
+
+Audited every listed entry in the 2023–2025 publication-year range. Added external links to 17 previously unlinked bibliography entries (all published in 2023): 15 arXiv abstract pages and two publisher DOI pages. Existing paper URLs and local PDFs are preserved. Preprint submission years can precede the published year shown on the site.
+
+Verified exact titles/authors against arXiv and DBLP, including renamed drafts for Rethinking Bias Mitigation, User-Driven Support, and Do Invariances. The arXiv record for A Deep Dive into Dataset Imbalance omits John from its author list, so use the final AIES DOI. No matching arXiv record was found for Group Fairness in Set Packing Problems; use its IJCAI DOI.
+
+| Bibliography key | Added paper link |
+| --- | --- |
+| `Dooley23:Rethinking` | [paper](https://arxiv.org/abs/2210.09943) |
+| `Nanda23:Diffused` | [paper](https://arxiv.org/abs/2306.00183) |
+| `Sullivan23:Reward` | [paper](https://arxiv.org/abs/2310.17805) |
+| `Dickerson23:Doubly` | [paper](https://arxiv.org/abs/2305.19475) |
+| `Knittel23:Fair` | [paper](https://arxiv.org/abs/2311.12501) |
+| `Verma23:RecRec` | [paper](https://arxiv.org/abs/2308.14916) |
+| `Bako23:User-Driven` | [paper](https://arxiv.org/abs/2112.03179) |
+| `Cherepanova23:Deep` | [paper](https://doi.org/10.1145/3600211.3604691) |
+| `Schwarzschild23:Reckoning` | [paper](https://arxiv.org/abs/2303.13299) |
+| `Curry23:Differentiable` | [paper](https://arxiv.org/abs/2202.02872) |
+| `Duppala23:Group` | [paper](https://doi.org/10.24963/ijcai.2023/44) |
+| `Knittel23:Generalized` | [paper](https://arxiv.org/abs/2205.14198) |
+| `Datta23:Tensions` | [paper](https://arxiv.org/abs/2212.07508) |
+| `Herlihy23:Networked` | [paper](https://arxiv.org/abs/2212.05144) |
+| `Esmaeili23:Rawlsian` | [paper](https://arxiv.org/abs/2201.06021) |
+| `Nanda23:Invariances` | [paper](https://arxiv.org/abs/2111.14726) |
+| `McElfresh23:MatchingNMI` | [paper](https://arxiv.org/abs/2108.04862) |
