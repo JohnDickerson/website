@@ -45,8 +45,8 @@ class SiteTest < Minitest::Test
     get '/pubs'
     doc = Nokogiri::HTML(last_response.body)
     {
-      'conference' => ['Who Gets the Kidney?', 'https://doi.org/10.1145/3805689.3806437', '2026'],
-      'journals' => ['Syllabus: Portable Curricula', 'https://rlj.org/papers/sullivan2025syllabus', '2025'],
+      'conference' => ['Syllabus: Portable Curricula', 'https://rlj.org/papers/sullivan2025syllabus', '2025'],
+      'journals' => ['Large language models that replace human participants', 'https://doi.org/10.1038/s42256-025-00986-z', '2025'],
       'workshop' => ["Who's Thinking?", 'https://doi.org/10.48550/arXiv.2303.06223', '2023'],
       'preprints' => ['Who Should Know What?', 'https://arxiv.org/abs/2611.07667', '2026']
     }.each do |section, (title, url, year)|
