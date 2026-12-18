@@ -3,7 +3,18 @@
   label: "Conference"
   title: "Conference papers"
   years:
+    "2026":
+      - "Dickerson26:Kidney"
+      - "Luque26:Barter"
+    "2025":
+      - "Duppala25:Robust"
+      - "Feuer25:Style"
+      - "Dickerson25:Fair"
+    "2024":
+      - "Wang24:Strategies"
+      - "Luque24:Barter"
     "2023":
+      - "Herlihy23:Planning"
       - "Dooley23:Rethinking"
       - "Nanda23:Diffused"
       - "Sullivan23:Reward"
@@ -109,6 +120,14 @@
   label: "Journals"
   title: "Journal articles"
   years:
+    "2025":
+      - "Sehgal25:Health"
+      - "Wang25:Identity"
+      - "Verma25:Backdoor"
+      - "Sullivan25:Syllabus"
+    "2024":
+      - "Verma24:Counterfactual"
+      - "Dickerson24:Matching"
     "2023":
       - "McElfresh23:MatchingNMI"
     "2022":
@@ -138,8 +157,14 @@
       - "Subrahmanian09:What"
 - id: workshop
   label: "Workshop"
-  title: "Workshop, smaller conference, & earlier-stage papers (not updated frequently)"
+  title: "Workshop & smaller conference papers"
   years:
+    "2024":
+      - "Zhang24:Debiasing"
+    "2023":
+      - "Datta23:Thinking"
+      - "Richardson23:Trustworthy"
+      - "Kwegyir-Aggrey23:Tale"
     "2022":
       - "Prins22:What"
       - "Bandyopadhyay22:Preventing"
@@ -197,6 +222,20 @@
       - "Dickerson13:Liver"
     "2011":
       - "Dickerson11:Dealing"
+- id: preprints
+  label: "Preprints & reports"
+  title: "Preprints & reports"
+  years:
+    "2026":
+      - "Erdogan26:Information"
+      - "Gao26:Flower"
+    "2025":
+      - "Feuer25:Judgment"
+    "2024":
+      - "Stein24:Baseline"
+    "2023":
+      - "Dickerson23:AIOR"
+      - "Stein23:Neural"
 - id: chapters
   label: "Chapters"
   title: "Books & book chapters"

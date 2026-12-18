@@ -1,4 +1,5 @@
 require 'cgi'
+require 'uri'
 
 module BibliographyHelpers
 
@@ -11,8 +12,7 @@ module BibliographyHelpers
     bib_hash[:title] = entry.title.delete "{}"
 
     # Stacked list of authors separated by linebreaks
-    bib_hash[:authors] = entry.author.length == 1 ? entry.author.to_s :
-      ( entry.author.to_s.gsub ' and ', '<br/>' )
+    bib_hash[:authors] = entry.author.map { |author| CGI.escapeHTML(author.to_s) }.join('<br/>')
     bib_hash[:authors].gsub! 'Dickerson, John P.', '<strong>Dickerson, John P.</strong>'
 
     # Is this a first author publication?
@@ -36,6 +36,8 @@ module BibliographyHelpers
     end
     bib_hash[:venue].delete! "{}"
 
+    bib_hash[:url] = publication_url(entry[:url])
+
     # Absolute filepath to pdf link (MAY NOT EXIST, check elsewhere)
     bibkey_link = bib_key_to_link(bib_key)
     bib_hash[:pdfpath] = "/pubs/#{bibkey_link}.pdf"
@@ -46,6 +48,15 @@ module BibliographyHelpers
     return bib_hash
   end
 
+
+  # Only web URLs may become paper links; bibliography data is not executable HTML.
+  def publication_url(value)
+    url = value.to_s.strip
+    uri = URI.parse(url)
+    url if %w[http https].include?(uri.scheme) && uri.host && !uri.userinfo
+  rescue URI::InvalidURIError
+    nil
+  end
 
   # Takes an array of string keys into a .bib file and returns an HTML
   # list of their citations, formatted via cite_to_link
