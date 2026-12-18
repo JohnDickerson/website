@@ -5,24 +5,40 @@ The existing Bootstrap styling, content, and public file URLs are preserved.
 
 ## Local development
 
-Use Ruby **3.4.13** (also recorded in `.ruby-version`). On macOS:
+Start the site with one command:
 
 ```sh
-brew install ruby@3.4
-export PATH="$(brew --prefix ruby@3.4)/bin:$PATH"
+./bin/dev
 ```
 
-From this repository:
+Open <http://localhost:9292>. The launcher finds Ruby 3.4 (including the Homebrew
+installation on your Mac), installs missing locked dependencies into
+`vendor/bundle`, and starts the server. No shell configuration is required.
+It also works from another directory:
 
 ```sh
-bundle config set --local path vendor/bundle
-bundle install
-bundle exec rake rundev
+~/develop/john-website/bin/dev
 ```
 
-Open <http://localhost:9292>. Stop with Ctrl-C and restart after code changes.
+Stop with Ctrl-C. Refresh the browser after editing a Haml template or CSS;
+restart the command after changing Ruby code or publication data. If port 9292
+is already occupied, stop the old server or choose another port:
+
+```sh
+PORT=9294 ./bin/dev
+```
+
+For a fresh Mac, install Ruby first with `brew install ruby@3.4`. The project pins
+Ruby **3.4.13** in `.ruby-version`; the launcher accepts Ruby 3.4 patch releases.
 The server binds only to the local machine. No database, Node.js runtime, or
 external citation service is required.
+
+For the manual Bundler commands below, select Homebrew Ruby in your shell:
+
+```sh
+export PATH="$(brew --prefix ruby@3.4)/bin:$PATH"
+bundle config set --local path vendor/bundle
+```
 
 ## Checks
 
