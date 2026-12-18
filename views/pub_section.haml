@@ -8,9 +8,9 @@
         %th.col-md-2 Authors
         %th Title
         %th.col-md-1 Year
-        %th.col-md-2 Venue      
+        %th.col-md-2 Venue
     %tbody
-      - pub_map.sort.reverse.map do |year, pub_keys|    
+      - pub_map.sort.reverse.map do |year, pub_keys|
         - pub_keys.map do |pub_key|
           - entry = get_bib_entry(pub_key)
           %tr
@@ -18,13 +18,18 @@
               = entry[:authors]
             %td
               %strong
-                = entry[:title]                
+                = CGI.escapeHTML(entry[:title])
               - if include_links and File.exist?(File.join(settings.public_folder,"#{entry[:pdfpath]}"))
                 = " (#{entry[:pdflink]}) #{entry[:ga_track]}"
+              - if include_links && entry[:url]
+                %span
+                  (
+                  %a{href: entry[:url]} paper
+                  )
             %td
               - if year == 'Working'
                 = "&mdash;"
               - else
                 = entry[:year]
             %td
-              = entry[:venue]
+              = CGI.escapeHTML(entry[:venue])

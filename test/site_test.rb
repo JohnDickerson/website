@@ -41,6 +41,35 @@ class SiteTest < Minitest::Test
     end
   end
 
+  def test_recent_publications_have_paper_links_and_correct_sections
+    get '/pubs'
+    doc = Nokogiri::HTML(last_response.body)
+    {
+      'conference' => ['Who Gets the Kidney?', 'https://doi.org/10.1145/3805689.3806437', '2026'],
+      'journals' => ['Syllabus: Portable Curricula', 'https://rlj.org/papers/sullivan2025syllabus', '2025'],
+      'workshop' => ["Who's Thinking?", 'https://doi.org/10.48550/arXiv.2303.06223', '2023'],
+      'preprints' => ['Who Should Know What?', 'https://arxiv.org/abs/2611.07667', '2026']
+    }.each do |section, (title, url, year)|
+      table = doc.at_css("a[name='#{section}']").parent
+      row = table.css('tbody tr').find { |tr| tr.text.include?(title) }
+      refute_nil row, title
+      assert_equal year, row.css('td')[2].text.strip
+      assert_includes row.css('a').map { |a| a['href'] }, url
+    end
+    assert_equal 1, doc.css('tbody tr').count { |tr| tr.text.include?('Planning to Fairly Allocate:') }
+    assert_equal 1, doc.css('tbody tr').count { |tr| tr.text.include?('Syllabus:') }
+  end
+
+  def test_publication_urls_reject_non_web_schemes_and_credentials
+    helper = Object.new.extend(BibliographyHelpers)
+    ['javascript:alert(1)', 'data:text/html,test', '//example.org/paper',
+     'https://user:secret@example.org/paper', 'https://bad url', ''].each do |url|
+      assert_nil helper.publication_url(url)
+    end
+    assert_equal 'https://example.org/paper?a=1&b=2',
+                 helper.publication_url('https://example.org/paper?a=1&b=2')
+  end
+
   def test_missing_paper_is_a_real_404
     get '/pubs/nonexistent-paper.pdf'
     assert_equal 404, last_response.status
