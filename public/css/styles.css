@@ -75,3 +75,10 @@
 .blog-body table { display: block; max-width: 100%; overflow-x: auto; }
 .blog-body th, .blog-body td { border: 1px solid #ddd; padding: 8px 12px; }
 .blog-body a { overflow-wrap: anywhere; }
+
+/* Compact editorial illustrations, separated from the surrounding prose. */
+.blog-body img[src^="/images/blog/predictions-for-2027/"] {
+    display: block;
+    width: 100%;
+    margin: 32px 0 38px;
+}
