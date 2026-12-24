@@ -157,6 +157,72 @@ This builds the site and writes `website.tgz` in the repository, replacing the
 previous archive. It no longer needs HTTrack or deletes a sibling backup folder.
 Generated files and local dependency installations are ignored by Git.
 
+## Deploying to DreamHost
+
+Use your normal SSH account from your own terminal. Start by checking access and
+previewing changes:
+
+```sh
+~/develop/john-website/bin/deploy --check
+~/develop/john-website/bin/deploy --dry-run
+```
+
+Publish with one command:
+
+```sh
+~/develop/john-website/bin/deploy --publish
+```
+
+The default destination is `thespook_@jpdickerson.com:~/jpdickerson.com/`.
+The command finds Ruby just like `bin/dev`, runs the tests, builds fresh static
+output, packages `website.tgz`, uploads it to a private staging directory, saves
+a complete backup of the live site, and updates the web directory with rsync.
+It deploys your **current local files**, including uncommitted changes. Review
+and commit changes first when you want GitHub to match the deployed content.
+
+No server files are changed by `--check` or `--dry-run`. Publishing removes
+obsolete public files, but preserves top-level hidden files and directories such
+as `.htaccess` and `.well-known`. Keep any server-only configuration there;
+ordinary files in the web directory are managed by the deployment. Backups and
+uploaded archives live outside the web root under
+`~/.website-deploy/jpdickerson.com/`. No Ruby installation is needed on DreamHost.
+
+Each successful deployment prints its backup ID. To undo it:
+
+```sh
+~/develop/john-website/bin/deploy --rollback BACKUP_ID
+```
+
+Replace `BACKUP_ID` with the printed value. Rollback also saves the current site
+first, and preserves the current top-level hidden configuration. Backups are
+never automatically deleted; allow disk space for a full backup and staged copy.
+They can be found at `~/.website-deploy/jpdickerson.com/backups/BACKUP_ID/files/`;
+a sibling `ready` file marks a complete backup.
+
+Transfers use SSH with strict host-key checking, your existing SSH configuration,
+and your key or a password prompt in your terminal. No credentials are stored
+in this repo, and GitHub Actions gets no deployment access. For a first connection,
+use `ssh thespook_@jpdickerson.com` and verify the server fingerprint before trusting
+it. To select a particular key:
+
+```sh
+DEPLOY_IDENTITY_FILE=~/.ssh/your_key ~/develop/john-website/bin/deploy --check
+```
+
+Optional `DEPLOY_HOST` changes the SSH destination; `DEPLOY_DIR` changes the single
+web directory name under the SSH account's home. `DEPLOY_BATCH=1` disables password
+prompts. A symlink web root is refused, and the existing site must have `index.html`
+so a wrong or empty directory cannot silently become the target.
+
+Updates delay file replacements and delete obsolete files last, but the whole
+site is not switched atomically. A failed rsync triggers a restore from the
+backup. If the SSH session or server stops mid-deployment, use the printed backup
+ID to roll back after reconnecting. An abandoned lock at
+`~/.website-deploy/jpdickerson.com/lock` may need to be removed **after verifying
+no deployment is still running**. Failed staging directories remain available
+for diagnosis. This command replaces the manual delete-and-extract workflow;
+there is no need to delete the live web directory yourself.
+
 ## Hosting and future work
 
 Deploy the contents of `_site/` (or extract `website.tgz`) to a static host that
@@ -165,7 +231,6 @@ page directories. Existing PDF URLs remain unchanged. The site assumes hosting
 at the domain root, not beneath a path prefix. Python's preview server implements
 the directory behavior locally; it is not a production server.
 
-This work does not change production hosting or deploy the site. The application
-still supports local Sinatra development, but generated output needs no Ruby
+The application still supports local Sinatra development, but generated output needs no Ruby
 runtime on the host. The remaining page prose, legacy CSS/JavaScript, and visual
 design can be migrated independently from the publication data and build process.
