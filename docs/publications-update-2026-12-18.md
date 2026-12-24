@@ -5,7 +5,7 @@ Reconciled 2023–2026 records from [Google Scholar](https://scholar.google.com/
 ## Decisions
 
 - Prefer final conference/journal records over duplicate arXiv versions, including differently titled versions of the identity-groups, fair-clustering, and backdoor papers. Do not add a second backdoor workshop entry alongside its final TMLR article in this refresh.
-- Syllabus is a 2025 Reinforcement Learning Journal article, presented at RLC, per the [publisher](https://rlj.org/papers/sullivan2025syllabus), despite the 2024 preprint still shown by Scholar and DBLP. Use the publisher's spelling of Ameen Ur Rehman.
+- List Syllabus under 2025 conference papers, with Reinforcement Learning Conference (RLC) as its venue, per John's preference. The [publisher record](https://rlj.org/papers/sullivan2025syllabus) provides the final publication details; the preprint dates to 2024. Use the publisher's spelling of Ameen Ur Rehman.
 - Who's Thinking? belongs in workshops: [arXiv](https://arxiv.org/abs/2303.06223) states acceptance at the CHI 2023 Generative AI and HCI workshop.
 - A Tale of Two Measures appears in the [AI4SG 2023 accepted-paper list](https://amulyayadav.github.io/AI4SG2023/).
 - Restore the existing `Herlihy23:Planning` KDD paper to the page, retaining its citation key, and add its [DOI](https://doi.org/10.1145/3580305.3599467).
@@ -33,7 +33,7 @@ Reconciled 2023–2026 records from [Google Scholar](https://scholar.google.com/
 | `Gao26:Flower` | preprints | [record](https://dblp.org/rec/journals/corr/abs-2608-25114) |
 | `Feuer25:Judgment` | preprints | [record](https://dblp.org/rec/journals/corr/abs-2509-20293) |
 | `Stein24:Baseline` | preprints | [record](https://dblp.org/rec/journals/corr/abs-2410-10648) |
-| `Sullivan25:Syllabus` | journals | [publisher](https://rlj.org/papers/sullivan2025syllabus) |
+| `Sullivan25:Syllabus` | conference | [publisher](https://rlj.org/papers/sullivan2025syllabus) |
 | `Stein23:Neural` | preprints | [record](https://dblp.org/rec/journals/corr/abs-2303-00116) |
 | `Datta23:Thinking` | workshop | [record](https://dblp.org/rec/journals/corr/abs-2303-06223) |
 | `Dickerson23:AIOR` | preprints | [record](https://dblp.org/rec/journals/corr/abs-2304-04677) |

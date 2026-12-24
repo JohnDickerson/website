@@ -7,6 +7,7 @@
       - "Dickerson26:Kidney"
       - "Luque26:Barter"
     "2025":
+      - "Sullivan25:Syllabus"
       - "Duppala25:Robust"
       - "Feuer25:Style"
       - "Dickerson25:Fair"
@@ -124,7 +125,6 @@
       - "Sehgal25:Health"
       - "Wang25:Identity"
       - "Verma25:Backdoor"
-      - "Sullivan25:Syllabus"
     "2024":
       - "Verma24:Counterfactual"
       - "Dickerson24:Matching"
