@@ -6,10 +6,15 @@ GEM
       latex-decode (~> 0.0)
       logger (~> 1.7)
       racc (~> 1.7)
+    crass (1.0.10)
     haml (6.4.0)
       temple (>= 0.8.2)
       thor
       tilt
+    kramdown (2.6.1)
+      rexml (>= 3.4.4)
+    kramdown-parser-gfm (1.1.0)
+      kramdown (~> 2.0)
     latex-decode (0.5.0)
     logger (1.7.0)
     mini_portile2 (2.8.9)
@@ -41,6 +46,12 @@ GEM
     rackup (2.3.1)
       rack (>= 3)
     rake (13.4.2)
+    rexml (3.5.2)
+    rss (0.3.4)
+      rexml
+    sanitize (7.0.4)
+      crass (~> 1.0.9)
+      nokogiri (>= 1.19.7)
     sinatra (4.2.2)
       logger (>= 1.6.0)
       mustermann (~> 3.0)
@@ -62,12 +73,16 @@ PLATFORMS
 DEPENDENCIES
   bibtex-ruby (~> 6.0)
   haml (~> 6.4)
+  kramdown (~> 2.5)
+  kramdown-parser-gfm (~> 1.1)
   minitest (~> 5.25)
   nokogiri (~> 1.18)
   puma (~> 7.0)
   rack-test (~> 2.2)
   rackup (~> 2.2)
   rake (~> 13.0)
+  rss (~> 0.3)
+  sanitize (~> 7.0)
   sinatra (~> 4.2)
 
 RUBY VERSION

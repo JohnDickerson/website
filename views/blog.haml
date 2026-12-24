@@ -1,8 +1,23 @@
 .header-jumbo
   %h1 Blog
+  %p
+    %a{href: "/blog/feed.xml"} Subscribe via RSS
 
 %hr.featurette-divider
 
-.row.featurette
-  .col-md-8
+.blog-index
+  - if blog_preview?
+    %p.alert.alert-warning Local preview includes drafts. Drafts are excluded from the public build and RSS feed.
+  - if @posts.empty?
     %p.lead No posts yet. Check back soon.
+  - @posts.each do |post|
+    %article.blog-summary
+      %p.text-muted
+        %time{datetime: post.date.iso8601}= post.date.strftime('%B %-d, %Y')
+        - if post.draft
+          %span.label.label-warning Draft
+      %h2
+        %a{href: post.path}= CGI.escapeHTML(post.title)
+      %p= CGI.escapeHTML(post.summary)
+      %p
+        %a{href: post.path, 'aria-label' => "Read #{post.title}"} Read post →

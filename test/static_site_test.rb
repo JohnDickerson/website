@@ -22,7 +22,7 @@ class StaticSiteTest < Minitest::Test
     builder.build(paths: Website.page_paths)
     Website.page_paths.each do |path|
       expected = Rack::MockRequest.new(Website).get(path, 'HTTP_HOST' => 'localhost').body
-      assert_equal expected, File.read(File.join(@output, path.delete_prefix('/'), 'index.html')), path
+      assert_equal expected, File.read((path == '/blog/feed.xml' ? File.join(@output, 'blog/feed.xml') : File.join(@output, path.delete_prefix('/'), 'index.html'))), path
     end
     Dir.glob('**/*', base: Website.public_folder, flags: File::FNM_DOTMATCH).each do |relative|
       source = File.join(Website.public_folder, relative)

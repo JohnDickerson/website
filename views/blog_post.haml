@@ -1,0 +1,12 @@
+%article.blog-post
+  %header.header-jumbo
+    %p
+      %a{href: "/blog"} ← Blog
+    %h1= CGI.escapeHTML(@post.title)
+    %p.blog-byline.text-muted
+      %time{datetime: @post.date.iso8601}= @post.date.strftime('%B %-d, %Y')
+      · John P. Dickerson
+    - if @post.draft
+      %p.alert.alert-warning Draft preview — not included in the public site or RSS feed.
+  .blog-body
+    != @post.html

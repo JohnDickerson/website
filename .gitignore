@@ -61,3 +61,6 @@ nbproject
 /_site/
 /website.tgz
 /.website-build-*/
+
+# Unpublished writing stays local, even though this repository is public.
+/content/blog/drafts/

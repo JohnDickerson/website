@@ -4,6 +4,7 @@ require 'haml'
 require 'bibtex'
 require_relative 'helpers/bib_helpers'
 require_relative 'lib/publication_content'
+require_relative 'lib/blog_content'
 
 class Website < Sinatra::Base
   set :root, __dir__
@@ -19,6 +20,9 @@ class Website < Sinatra::Base
     File.join(root, 'content/publications.yml'), bibliography
   )
 
+  set :blog_directory, File.join(root, 'content/blog')
+  set :blog_preview, ENV['BLOG_PREVIEW'] == '1'
+
   helpers BibliographyHelpers
 
   before do
@@ -27,7 +31,6 @@ class Website < Sinatra::Base
 
   PAGES = {
     '/research' => [:research, 'Research', :research],
-    '/blog' => [:blog, 'Blog', :blog],
     '/pubs' => [:publications, 'Publications', :publications],
     '/industry' => [:industry, 'Industry Experience', :industry],
     '/lab' => [:lab, 'Dickerson Lab', :lab],
@@ -36,7 +39,7 @@ class Website < Sinatra::Base
   }.freeze
 
   def self.page_paths
-    ['/', *PAGES.keys]
+    ['/', *PAGES.keys, '/blog', *BlogContent.load(blog_directory).map(&:path), '/blog/feed.xml']
   end
 
   PAGES.each do |path, (template, subtitle, active)|
@@ -46,6 +49,47 @@ class Website < Sinatra::Base
         @active = active
         haml template
       end
+    end
+  end
+
+  helpers do
+    def blog_preview?
+      settings.environment == :development && settings.blog_preview &&
+        !request.env['website.static_build']
+    end
+
+    def blog_posts
+      # Read on each request so Markdown edits show up on refresh.
+      BlogContent.load(settings.blog_directory, include_drafts: blog_preview?)
+    end
+  end
+
+  ['/blog', '/blog/'].each do |path|
+    get path do
+      @subtitle = 'Blog'
+      @active = :blog
+      @posts = blog_posts
+      haml :blog
+    end
+  end
+
+  get '/blog/feed.xml' do
+    content_type 'application/rss+xml'
+    BlogContent.feed(BlogContent.load(settings.blog_directory))
+  end
+
+  ['/blog/:slug', '/blog/:slug/'].each do |path|
+    get path do
+      @post = blog_posts.find { |post| post.slug == params[:slug] }
+      halt 404, 'Post not found' unless @post
+      @subtitle = @post.title
+      @meta_description = @post.summary
+      @canonical_url = @post.url unless @post.draft
+      @active = :blog
+      if @post.draft
+        headers 'X-Robots-Tag' => 'noindex, nofollow', 'Cache-Control' => 'no-store'
+      end
+      haml :blog_post
     end
   end
 
