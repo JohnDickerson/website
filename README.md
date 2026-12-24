@@ -58,6 +58,7 @@ on rendering failures. GitHub Actions runs tests and a full build on pushes and 
 - `config.ru`: Rack entry point for Puma or another Rack server.
 - `helpers/bib_helpers.rb`: publication formatting and PDF links.
 - `views/`: Haml pages and shared partials.
+- `views/blog.haml`: blog landing page at `/blog`, ready for the first post.
 - `content/publications.yml`: ordered publication sections and year groupings.
 - `lib/publication_content.rb`: validation of publication content.
 - `lib/static_site.rb`: static renderer and asset copier.
@@ -90,7 +91,7 @@ bundle exec rake build
 python3 -m http.server 9293 --bind 127.0.0.1 --directory _site
 ```
 
-Open <http://localhost:9293>. The build renders all seven registered pages
+Open <http://localhost:9293>. The build renders all registered pages
 without starting Sinatra's server, crawling links, or making external requests.
 It copies all public assets, including PDFs, byte-for-byte into `_site/`.
 The homepage becomes `index.html`; `/pubs` becomes `pubs/index.html`, alongside
