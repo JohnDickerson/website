@@ -105,7 +105,7 @@ class DeploymentTest < Minitest::Test
 
   def test_failed_sync_restores_previous_content
     stage
-    real_rsync = `command -v rsync`.strip
+    real_rsync = Open3.capture2('bash', '-c', 'command -v rsync').first.strip
     commands = File.join(@home, 'commands')
     FileUtils.mkdir(commands)
     stub = File.join(commands, 'rsync')
