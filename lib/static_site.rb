@@ -28,14 +28,17 @@ class StaticSite
       FileUtils.cp_r(File.join(@public_dir, '.'), stage)
       request = Rack::MockRequest.new(@app)
       paths.each do |path|
-        unless path == '/' || path.match?(%r{\A/[a-z0-9_-]+\z})
+        unless path == '/' || path == '/blog/feed.xml' || path.match?(%r{\A/[a-z0-9_-]+(?:/[a-z0-9_-]+)*/?\z})
           raise ArgumentError, "Invalid page path: #{path.inspect}"
         end
-        response = request.get(path, 'HTTP_HOST' => 'localhost')
-        unless response.status == 200 && response['content-type'].to_s.start_with?('text/html')
+        response = request.get(path, 'HTTP_HOST' => 'localhost', 'website.static_build' => true)
+        feed = path == '/blog/feed.xml'
+        expected_type = feed ? 'application/rss+xml' : 'text/html'
+        unless response.status == 200 && response['content-type'].to_s.start_with?(expected_type)
           raise "Cannot build #{path}: HTTP #{response.status} (#{response['content-type']})"
         end
-        destination = File.join(stage, path.delete_prefix('/'), 'index.html')
+        destination = feed ? File.join(stage, 'blog/feed.xml') :
+          File.join(stage, path.delete_prefix('/'), 'index.html')
         raise "Page conflicts with public asset: #{path}" if File.exist?(destination)
         FileUtils.mkdir_p(File.dirname(destination))
         File.write(destination, response.body)

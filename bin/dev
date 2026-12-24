@@ -36,5 +36,5 @@ rescue SystemCallError => error
   abort "Cannot listen on localhost:#{port}: #{error.message}"
 end
 RUBY
-printf '\nWebsite: http://localhost:%s\nStop with Ctrl-C. Restart after changing Ruby code or publication data.\n\n' "$PORT"
+printf '\nWebsite: http://localhost:%s\nStop with Ctrl-C. Markdown edits appear on refresh. Restart after changing Ruby code or publication data.\n\n' "$PORT"
 exec bundle exec rackup --host 127.0.0.1 --port "$PORT"
