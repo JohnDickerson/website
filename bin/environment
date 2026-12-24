@@ -1,0 +1,24 @@
+# Shared by development, packaging, and deployment commands.
+# Prefer a compatible Ruby already on PATH, then Homebrew's versioned install.
+if ! command -v ruby >/dev/null 2>&1 || ! ruby -e 'exit(RUBY_VERSION.start_with?("3.4.") ? 0 : 1)'; then
+  for ruby_bin in /opt/homebrew/opt/ruby@3.4/bin /usr/local/opt/ruby@3.4/bin; do
+    if [[ -x "$ruby_bin/ruby" ]]; then
+      export PATH="$ruby_bin:$PATH"
+      break
+    fi
+  done
+fi
+if ! command -v ruby >/dev/null 2>&1 || ! ruby -e 'exit(RUBY_VERSION.start_with?("3.4.") ? 0 : 1)'; then
+  printf 'Ruby 3.4 is required. On macOS, install it with: brew install ruby@3.4\n' >&2
+  exit 1
+fi
+
+# Keep gems inside this checkout and honor the committed dependency versions.
+export BUNDLE_PATH="$PWD/vendor/bundle"
+export BUNDLE_FROZEN=true
+website_bundle() {
+  if ! bundle check >/dev/null 2>&1; then
+    printf 'Installing the website dependencies…\n'
+    bundle install
+  fi
+}
