@@ -12,7 +12,7 @@ class SiteTest < Minitest::Test
     Website
   end
 
-  %w[/ /research /pubs /industry /lab /side_projects /service].each do |path|
+  %w[/ /research /blog /pubs /industry /lab /side_projects /service].each do |path|
     define_method("test_page_#{path.tr('/', '_')}") do
       [path, ("#{path}/" unless path == '/')].compact.each do |url|
         get url

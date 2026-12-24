@@ -27,6 +27,7 @@ class Website < Sinatra::Base
 
   PAGES = {
     '/research' => [:research, 'Research', :research],
+    '/blog' => [:blog, 'Blog', :blog],
     '/pubs' => [:publications, 'Publications', :publications],
     '/industry' => [:industry, 'Industry Experience', :industry],
     '/lab' => [:lab, 'Dickerson Lab', :lab],

@@ -14,6 +14,8 @@
             %a{:href => "/research", } Research
         %li{:id => "all-purpose"}
           %a{:href => "https://allpurpose.com/"} All Purpose
+        %li{:class => ('active' if @active == :blog)}
+          %a{:href => "/blog"} Blog
         %li{:class => ('active' if @active == :publications)}
           %a{:href => "/pubs"} Publications
         %li{:class => ('active' if @active == :lab)}
