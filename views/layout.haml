@@ -19,6 +19,19 @@
     %link{rel: "alternate", type: "application/rss+xml", title: "John P. Dickerson's Blog", href: "/blog/feed.xml"}
     - if @canonical_url
       %link{rel: "canonical", href: @canonical_url}
+      %meta{property: "og:type", content: "article"}
+      %meta{property: "og:url", content: @canonical_url}
+      %meta{property: "og:title", content: @post.title}
+      %meta{property: "og:description", content: @post.summary}
+      %meta{name: "twitter:card", content: @social_image ? "summary_large_image" : "summary"}
+      %meta{name: "twitter:title", content: @post.title}
+      %meta{name: "twitter:description", content: @post.summary}
+      - if @social_image
+        %meta{property: "og:image", content: @social_image}
+        %meta{property: "og:image:type", content: "image/png"}
+        %meta{property: "og:image:alt", content: @post.social_image_alt}
+        %meta{name: "twitter:image", content: @social_image}
+        %meta{name: "twitter:image:alt", content: @post.social_image_alt}
 
     / IE 6-8 can now load HTML5  
     :plain

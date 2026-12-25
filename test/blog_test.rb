@@ -124,6 +124,23 @@ class BlogTest < Minitest::Test
     assert_includes error.message, 'Duplicate blog slugs'
   end
 
+  def test_published_social_cards_reference_a_public_png
+    posts = BlogContent.load(Website.blog_directory).select(&:social_image_alt)
+    posts.each do |post|
+      request = Rack::MockRequest.new(Website)
+      page = Nokogiri::HTML(request.get(post.path, 'HTTP_HOST' => 'localhost').body)
+      assert_equal post.url, page.at_css('meta[property="og:url"]')['content']
+      assert_equal 'summary_large_image', page.at_css('meta[name="twitter:card"]')['content']
+      image = page.at_css('meta[property="og:image"]')['content']
+      assert_equal image, page.at_css('meta[name="twitter:image"]')['content']
+      assert image.start_with?("#{BlogContent::SITE_URL}/images/blog/")
+      png = request.get(URI(image).path, 'HTTP_HOST' => 'localhost')
+      assert_equal 200, png.status
+      assert_equal 'image/png', png.media_type
+      assert_equal [1200, 627], png.body.byteslice(16, 8).unpack('NN')
+    end
+  end
+
   def test_markdown_changes_are_visible_without_restarting
     path = write_post('editable')
     assert_includes get('/blog/editable/').body, 'A <strong>bold</strong> idea'

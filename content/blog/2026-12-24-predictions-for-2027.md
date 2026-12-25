@@ -3,6 +3,7 @@ title: "2027: The Year AI Becomes a Team Sport"
 date: "2026-12-24"
 slug: "predictions-for-2027"
 summary: "In 2027, the hard part of AI at work moves from the agents to the teams of people using them."
+social_image_alt: "Three people, each with a group of AI agents, work toward one shared goal."
 draft: false
 ---
 

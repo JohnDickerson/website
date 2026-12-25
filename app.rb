@@ -84,7 +84,13 @@ class Website < Sinatra::Base
       halt 404, 'Post not found' unless @post
       @subtitle = @post.title
       @meta_description = @post.summary
-      @canonical_url = @post.url unless @post.draft
+      unless @post.draft
+        @canonical_url = @post.url
+        if @post.social_image_alt
+          image_path = "/images/blog/#{@post.slug}/social.png"
+          @social_image = BlogContent::SITE_URL + image_path if File.file?(File.join(settings.public_folder, image_path))
+        end
+      end
       @active = :blog
       if @post.draft
         headers 'X-Robots-Tag' => 'noindex, nofollow', 'Cache-Control' => 'no-store'

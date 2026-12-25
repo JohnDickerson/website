@@ -7,7 +7,7 @@ require 'rss'
 
 module BlogContent
   SITE_URL = 'https://jpdickerson.com'.freeze
-  Post = Data.define(:title, :date, :slug, :summary, :draft, :body) do
+  Post = Data.define(:title, :date, :slug, :summary, :draft, :body, :social_image_alt) do
     def path
       "/blog/#{slug}/"
     end
@@ -61,7 +61,8 @@ module BlogContent
     # A file in the local drafts folder can never become public just by changing a flag.
     draft = metadata['draft'] || File.basename(File.dirname(file)) == 'drafts'
     Post.new(title: metadata['title'], date: date, slug: metadata['slug'],
-             summary: metadata['summary'], draft: draft, body: match[2])
+             summary: metadata['summary'], draft: draft, body: match[2],
+             social_image_alt: metadata['social_image_alt'])
   rescue Psych::Exception, Date::Error => error
     raise ArgumentError, "#{file}: #{error.message}"
   end
