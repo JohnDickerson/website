@@ -126,9 +126,10 @@ Markdown is never copied to `_site`.
 
 Put public post images in `public/images/blog/my-post/` and reference them with
 root-relative Markdown URLs, such as `![Description](/images/blog/my-post/chart.png)`.
-For a large link preview on LinkedIn and X, save a 1200 × 627 PNG as
-`public/images/blog/<slug>/social.png` and add `social_image_alt` to the post's
-front matter with a short description of the image.
+For a large link preview on LinkedIn and X, add `social_image_alt` to the post's
+front matter and export a PNG under 5 MB to `public/images/blog/<slug>/`.
+The site prefers `social-2x.png` (2400 × 1254) and falls back to `social.png`
+(1200 × 627). Export directly from the vector source for crisp lines.
 
 Everything in `public/` is copied to deployment, so only place images there when
 ready to share them. Keep unpublished assets outside `public/`.

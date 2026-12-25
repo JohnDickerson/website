@@ -137,7 +137,10 @@ class BlogTest < Minitest::Test
       png = request.get(URI(image).path, 'HTTP_HOST' => 'localhost')
       assert_equal 200, png.status
       assert_equal 'image/png', png.media_type
-      assert_equal [1200, 627], png.body.byteslice(16, 8).unpack('NN')
+      dimensions = png.body.byteslice(16, 8).unpack('NN')
+      assert_includes [[1200, 627], [2400, 1254]], dimensions
+      assert_equal dimensions, %w[width height].map { |axis| page.at_css("meta[property='og:image:#{axis}']")['content'].to_i }
+      assert_operator png.body.bytesize, :<, 5_000_000
     end
   end
 

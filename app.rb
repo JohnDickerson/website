@@ -87,8 +87,14 @@ class Website < Sinatra::Base
       unless @post.draft
         @canonical_url = @post.url
         if @post.social_image_alt
-          image_path = "/images/blog/#{@post.slug}/social.png"
-          @social_image = BlogContent::SITE_URL + image_path if File.file?(File.join(settings.public_folder, image_path))
+          directory = "/images/blog/#{@post.slug}"
+          %w[social-2x.png social.png].each do |filename|
+            next unless File.file?(File.join(settings.public_folder, directory, filename))
+
+            @social_image = "#{BlogContent::SITE_URL}#{directory}/#{filename}"
+            @social_dimensions = filename == 'social-2x.png' ? [2400, 1254] : [1200, 627]
+            break
+          end
         end
       end
       @active = :blog
